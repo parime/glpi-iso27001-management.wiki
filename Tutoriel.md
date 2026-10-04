@@ -1,0 +1,472 @@
+> 📄 Page générée automatiquement depuis [`docs/TUTORIAL.md`](https://github.com/parime/glpi-iso27001-management/blob/main/docs/TUTORIAL.md) — modifiez ce fichier dans le dépôt, pas cette page.
+
+[🇫🇷 Français](#-français) · [🇬🇧 English](#-english)
+
+## 🇫🇷 Français
+
+**Tutoriel : Utilisation de GLPI GRC Manager**
+
+Ce tutoriel parcourt le flux complet du plugin sur une instance GLPI 11 réelle : de l'activation
+jusqu'au tableau de bord, en passant par le registre de risques génériques, la matrice
+probabilité x impact, la Déclaration d'Applicabilité (SoA), le programme d'audit interne avec ses
+actions correctives et préventives (CAPA), le registre de risques fournisseurs/tiers, le suivi des
+formations, les revues de direction, le tableau de bord ISMS créé automatiquement à l'installation
+et le suivi de version du plugin. Toutes les captures ci-dessous viennent d'une instance réelle,
+avec de vraies données (exemples anonymisés).
+
+### Étape 1 : Installer et activer le plugin
+
+Le plugin s'installe comme n'importe quel plugin GLPI (voir le
+[README.md](Home#installation) pour la procédure complète). Une fois le code en place,
+depuis **Configuration > Plugins**, la ligne "GLPI GRC Manager" affiche son statut "Activé" une
+fois l'installation et l'activation terminées.
+
+![Liste des plugins avec GLPI GRC Manager activé](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/01-plugin-list.png)
+
+Le plugin ajoute ses sept écrans (Risques, Risques fournisseurs, Contrôles Annexe A, Audits
+internes, Non-conformités, Formations, Revues de direction) dans le menu **Outils**.
+
+![Menu Outils avec les écrans du plugin](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/02-menu-outils.png)
+
+### Étape 2 : Créer un risque dans le registre générique
+
+Depuis **Outils > Risques**, la liste est vide tant qu'aucun risque n'a été créé.
+
+![Registre de risques vide](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/03-risk-list-empty.png)
+
+Un nouveau risque demande un titre, une catégorie (humain/processus/physique/tiers-fournisseur/
+technique), une probabilité et un impact.
+
+![Formulaire de création d'un risque](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/04-risk-form-filled.png)
+
+Une fois enregistré, le niveau de risque (faible/moyen/élevé/critique) et le score numérique sont
+calculés automatiquement à partir de la probabilité et de l'impact, selon la matrice configurée
+(voir étape 3).
+
+![Risque enregistré avec niveau et score calculés](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/05-risk-created-level.png)
+
+Le propriétaire du risque peut ensuite fixer une décision de traitement (accepter/mitiger/
+transférer/éviter) accompagnée d'une justification.
+
+![Décision de traitement et justification avant enregistrement](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/06-risk-treatment-filled.png)
+
+![Décision de traitement enregistrée](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/07-risk-treatment-saved.png)
+
+La liste affiche ensuite chaque risque avec des badges colorés pour la catégorie, le niveau de
+risque, l'impact et le traitement.
+
+![Registre de risques avec badges colorés](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/08-risk-list-with-badges.png)
+
+### Étape 3 : Configurer la matrice probabilité x impact
+
+Depuis **Configuration > Plugins**, l'icône en forme de clé sur la ligne du plugin ouvre l'écran
+de configuration de la matrice de risque : chaque combinaison probabilité/impact peut être
+associée au niveau de risque de son choix (faible/moyen/élevé/critique), avec un aperçu coloré
+mis à jour en direct. Les valeurs par défaut reproduisent le comportement du registre avant que
+cet écran n'existe : aucun risque existant ne change de niveau tant que la grille n'est pas
+modifiée.
+
+![Matrice de risque probabilité x impact](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/09-config-matrix.png)
+
+### Étape 4 : Parcourir la Déclaration d'Applicabilité (SoA)
+
+Depuis **Outils > Contrôles Annexe A**, les 93 mesures réelles de l'Annexe A ISO/IEC 27001:2022
+sont listées, préchargées à l'installation et marquées "Applicable" par défaut (clause 6.1.3).
+
+![Liste complète des 93 contrôles Annexe A](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/10-control-list.png)
+
+La liste peut être filtrée par thème (Organisationnel, Humain, Physique, Technologique) grâce au
+formulaire de recherche natif de GLPI.
+
+![Contrôles filtrés sur le thème Technologique](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/11-control-list-filtered-theme.png)
+
+Chaque contrôle s'ouvre pour ajuster son applicabilité (applicable/non applicable/partiellement
+applicable) et son état de mise en œuvre.
+
+![Formulaire d'un contrôle, applicabilité par défaut](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/12-control-form-applicable.png)
+
+Dès que l'applicabilité passe à "Non applicable" ou "Partiellement applicable", une justification
+devient obligatoire (clause 6.1.3 d) : tenter d'enregistrer sans la renseigner affiche une erreur
+et bloque l'enregistrement.
+
+![Applicabilité partielle avant enregistrement, justification vide](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/13-control-form-partial-before-save.png)
+
+![Erreur : justification obligatoire](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/14-control-form-justification-error.png)
+
+Une fois la justification renseignée, l'enregistrement réussit.
+
+![Justification renseignée avant enregistrement](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/15-control-form-justified-before-save.png)
+
+![Contrôle enregistré avec sa justification](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/16-control-form-justified-saved.png)
+
+### Étape 5 : Créer un audit et une non-conformité, jusqu'à la clôture CAPA
+
+Depuis **Outils > Audits internes**, la liste est vide tant qu'aucun audit n'existe.
+
+![Liste des audits internes vide](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/17-audit-list-empty.png)
+
+Un audit se définit par un titre, un statut, une date planifiée et un périmètre libre.
+
+![Formulaire de création d'un audit](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/18-audit-form-filled.png)
+
+![Audit enregistré](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/19-audit-saved.png)
+
+Depuis **Outils > Non-conformités**, une non-conformité peut être liée à cet audit interne, avec
+une sévérité, une échéance, une description et une cause racine.
+
+![Liste des non-conformités vide](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/20-nonconformity-list-empty.png)
+
+![Formulaire d'une non-conformité liée à l'audit, statut ouverte](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/21-nonconformity-form-open.png)
+
+Le cycle CAPA (clause 10.2 ISO/IEC 27001:2022) impose une action corrective avant de pouvoir
+clôturer ou vérifier une non-conformité : tenter de passer au statut "Vérifiée" sans action
+corrective renseignée bloque l'enregistrement.
+
+![Passage au statut Vérifiée avant enregistrement, action corrective vide](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/22-nonconformity-closure-before-save.png)
+
+![Erreur : action corrective obligatoire](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/23-nonconformity-closure-error.png)
+
+Une fois l'action corrective (et, le cas échéant, l'action préventive) renseignée, la
+non-conformité peut être vérifiée : la date de vérification de clôture est alors automatiquement
+renseignée à la date du jour si elle est restée vide.
+
+![Action corrective et préventive renseignées, statut Vérifiée](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/24-nonconformity-capa-filled.png)
+
+![Non-conformité clôturée, date de vérification auto-renseignée](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/25-nonconformity-closed.png)
+
+### Étape 6 : Ajouter les indicateurs à un tableau de bord
+
+Le plugin ajoute ses propres cartes à l'éditeur de tableau de bord natif de GLPI : aucun écran à
+part. Depuis un tableau de bord, mode édition, cliquer sur une case vide ouvre "Ajouter une
+carte" : les cartes du plugin apparaissent groupées sous "GRC Manager" (risques ouverts par
+niveau et par catégorie, contrôles SoA revus et par applicabilité, non-conformités ouvertes,
+actions correctives/préventives en retard, audits par statut...).
+
+![Ajout d'une carte KPI du plugin, groupe GRC Manager](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/26-dashboard-add-card.png)
+
+Une fois ajoutée, la carte affiche la donnée réelle, ici le nombre de risques ouverts du
+registre.
+
+![Carte KPI du plugin ajoutée au tableau de bord](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/27-dashboard-card-added.png)
+
+### Étape 7 : Créer un risque dans le registre fournisseurs/tiers
+
+Depuis **Outils > Risques fournisseurs**, la liste affiche les risques fournisseurs déjà
+enregistrés sur cette instance.
+
+![Registre de risques fournisseurs](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/28-supplierrisk-list.png)
+
+Un nouveau risque fournisseur reprend exactement les mêmes champs catégorie/probabilité/impact
+que le registre générique (voir étape 2), avec en plus un fournisseur GLPI natif (itemtype
+`Supplier` du cœur GLPI) obligatoire : ce registre couvre la dépendance à un tiers (clause
+6.1.2/8.2, Annexe A.5.19-A.5.22).
+
+![Formulaire de création d'un risque fournisseur](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/29-supplierrisk-form-filled.png)
+
+Comme pour le registre générique, le niveau de risque et le score sont calculés automatiquement
+à l'enregistrement, selon la même matrice probabilité x impact configurée à l'étape 3.
+
+![Risque fournisseur enregistré avec niveau calculé](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/30-supplierrisk-created-level.png)
+
+Le même cycle de décision de traitement (accepter/mitiger/transférer/éviter) et de justification
+que le registre générique s'applique ensuite.
+
+![Décision de traitement et justification avant enregistrement](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/31-supplierrisk-treatment-filled.png)
+
+![Décision de traitement enregistrée](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/32-supplierrisk-treatment-saved.png)
+
+La liste affiche ensuite chaque risque fournisseur avec le fournisseur GLPI lié et les mêmes
+badges colorés que le registre générique.
+
+![Registre de risques fournisseurs avec badges colorés](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/33-supplierrisk-list-with-badges.png)
+
+### Étape 8 : Suivre une formation et la réalisation par participant
+
+Depuis **Outils > Formations**, la liste affiche les sessions déjà enregistrées.
+
+![Liste des formations](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/34-training-list.png)
+
+Une formation se définit par un titre, un format (présentiel/e-learning/autre), une date de
+réalisation, un public cible, un caractère obligatoire ou non et, le cas échéant, une périodicité
+de renouvellement en mois (clauses 7.2 « compétence » et 7.3 « sensibilisation »). Les
+participants, de vrais utilisateurs GLPI, sont sélectionnés dans le même formulaire.
+
+![Formulaire de création d'une formation avec participants sélectionnés](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/35-training-form-filled.png)
+
+Une fois enregistrée, un tableau de suivi individuel apparaît sous le formulaire : un statut de
+réalisation (en attente/terminée/dispensé) et une date par participant.
+
+![Formation enregistrée avec le tableau de suivi des participants](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/36-training-saved-participants.png)
+
+Faire passer un participant au statut « Terminée » avec sa date de réalisation, puis enregistrer :
+son suivi individuel est à jour, et la formation compte désormais dans le taux de réalisation
+affiché au tableau de bord (voir étape 10).
+
+![Statut de réalisation d'un participant mis à jour](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/37-training-completion-recorded.png)
+
+### Étape 9 : Enregistrer une revue de direction
+
+Depuis **Outils > Revues de direction**, la liste affiche les revues déjà enregistrées.
+
+![Liste des revues de direction](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/38-managementreview-list.png)
+
+Une revue de direction (clause 9.3) se définit par un titre, un statut (planifiée/terminée), des
+participants, un ordre du jour et les décisions/actions qui en ressortent. Si le statut est
+positionné à « Terminée » sans indiquer de date de revue, celle-ci est automatiquement renseignée
+à la date du jour lors de l'enregistrement.
+
+![Formulaire d'une revue de direction, statut Terminée, date de revue laissée vide](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/39-managementreview-form-filled.png)
+
+![Revue de direction enregistrée, date de revue auto-renseignée à la date du jour](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/40-managementreview-saved.png)
+
+### Étape 10 : Consulter le tableau de bord ISMS par défaut
+
+Depuis la v1.0.0, l'installation du plugin crée automatiquement un tableau de bord natif GLPI
+« GRC Manager - Vue d'ensemble ISMS », visible par tout utilisateur disposant du droit natif
+« Tableaux de bord » (sélecteur en haut de n'importe quel tableau de bord GLPI) : une installation
+fraîche affiche d'emblée une vue d'ensemble ISMS au lieu d'un écran vide à composer soi-même. Il
+reprend les mêmes cartes KPI du plugin déjà présentées à l'étape 6, organisées en une rangée de
+chiffres clés, une rangée d'indicateurs de progression, puis des répartitions par registre.
+
+![Tableau de bord ISMS par défaut, créé automatiquement à l'installation](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/41-dashboard-default-isms.png)
+
+### Étape 11 : Suivre la version du plugin
+
+Depuis **Configuration > Plugins**, l'icône en forme de clé ouvre le même écran de configuration
+qu'à l'étape 3 (matrice de risque) : une carte en haut de l'écran compare désormais la version
+installée à la dernière version publiée sur GitHub (mise en cache 24 h), avec un badge orange en
+cas d'écart et vert lorsque l'instance est à jour.
+
+![Carte de suivi de version du plugin sur l'écran de configuration](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/42-config-version-badge.png)
+
+---
+
+## 🇬🇧 English
+
+**Tutorial: Using GLPI GRC Manager**
+
+This tutorial walks through the plugin's full flow on a real GLPI 11 instance: from activation
+to the dashboard, through the generic risk register, the probability x impact matrix, the
+Statement of Applicability (SoA), the internal audit program with its corrective and preventive
+actions (CAPA), the supplier/third-party risk register, training tracking, management reviews,
+the ISMS dashboard created automatically at install time, and the plugin's version tracking.
+Every screenshot below comes from a real instance, with real data (anonymized examples).
+
+### Step 1: Install and activate the plugin
+
+The plugin installs like any GLPI plugin (see [README.md](Home#installation) for the
+full procedure). Once the code is in place, from **Configuration > Plugins**, the "GLPI GRC
+Manager" row shows an "Activé" status once installation and activation are complete.
+
+![Plugin list with GLPI GRC Manager activated](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/01-plugin-list.png)
+
+The plugin adds its seven screens (Risks, Supplier risks, Annex A Controls, Internal audits,
+Non-conformities, Trainings, Management reviews) to the **Outils** menu.
+
+![Outils menu with the plugin's screens](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/02-menu-outils.png)
+
+### Step 2: Create a risk in the generic register
+
+From **Outils > Risques**, the list is empty until a risk has been created.
+
+![Empty risk register](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/03-risk-list-empty.png)
+
+A new risk requires a title, a category (people/process/physical/third party-supplier/
+technical), a probability and an impact.
+
+![Risk creation form](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/04-risk-form-filled.png)
+
+Once saved, the risk level (low/medium/high/critical) and the numeric score are computed
+automatically from the probability and impact, according to the configured matrix (see step 3).
+
+![Saved risk with computed level and score](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/05-risk-created-level.png)
+
+The risk owner can then set a treatment decision (accept/mitigate/transfer/avoid) together with
+a justification.
+
+![Treatment decision and justification before saving](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/06-risk-treatment-filled.png)
+
+![Saved treatment decision](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/07-risk-treatment-saved.png)
+
+The list then shows every risk with colored badges for category, risk level, impact and
+treatment.
+
+![Risk register with colored badges](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/08-risk-list-with-badges.png)
+
+### Step 3: Configure the probability x impact matrix
+
+From **Configuration > Plugins**, the wrench icon on the plugin's row opens the risk matrix
+configuration screen: each probability/impact combination can be mapped to the risk level of
+your choice (low/medium/high/critical), with a live-updating color preview. The default values
+reproduce the register's behavior from before this screen existed: no existing risk changes
+level until the grid is edited.
+
+![Probability x impact risk matrix](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/09-config-matrix.png)
+
+### Step 4: Browse the Statement of Applicability (SoA)
+
+From **Outils > Contrôles Annexe A**, the 93 real ISO/IEC 27001:2022 Annex A controls are
+listed, seeded at install time and marked "Applicable" by default (clause 6.1.3).
+
+![Full list of the 93 Annex A controls](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/10-control-list.png)
+
+The list can be filtered by theme (Organizational, People, Physical, Technological) through
+GLPI's native search form.
+
+![Controls filtered on the Technological theme](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/11-control-list-filtered-theme.png)
+
+Each control opens to adjust its applicability (applicable/not applicable/partially applicable)
+and its implementation status.
+
+![A control's form, default applicability](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/12-control-form-applicable.png)
+
+As soon as applicability changes to "Not applicable" or "Partially applicable", a justification
+becomes mandatory (clause 6.1.3 d): trying to save without one shows an error and blocks the
+save.
+
+![Partial applicability before saving, empty justification](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/13-control-form-partial-before-save.png)
+
+![Error: justification required](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/14-control-form-justification-error.png)
+
+Once the justification is filled in, the save succeeds.
+
+![Justification filled in before saving](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/15-control-form-justified-before-save.png)
+
+![Saved control with its justification](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/16-control-form-justified-saved.png)
+
+### Step 5: Create an audit and a non-conformity, through to CAPA closure
+
+From **Outils > Audits internes**, the list is empty until an audit exists.
+
+![Empty internal audit list](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/17-audit-list-empty.png)
+
+An audit is defined by a title, a status, a planned date and a free-text scope.
+
+![Audit creation form](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/18-audit-form-filled.png)
+
+![Saved audit](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/19-audit-saved.png)
+
+From **Outils > Non-conformités**, a non-conformity can be linked to this internal audit, with a
+severity, a due date, a description and a root cause.
+
+![Empty non-conformity list](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/20-nonconformity-list-empty.png)
+
+![Non-conformity form linked to the audit, open status](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/21-nonconformity-form-open.png)
+
+The CAPA cycle (ISO/IEC 27001:2022 clause 10.2) requires a corrective action before a
+non-conformity can be closed or verified: trying to switch to "Verified" status without a
+corrective action blocks the save.
+
+![Switching to Verified before saving, empty corrective action](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/22-nonconformity-closure-before-save.png)
+
+![Error: corrective action required](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/23-nonconformity-closure-error.png)
+
+Once the corrective action (and, where relevant, the preventive action) is filled in, the
+non-conformity can be verified: the closure verification date is then automatically stamped with
+today's date if it was left blank.
+
+![Corrective and preventive action filled in, Verified status](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/24-nonconformity-capa-filled.png)
+
+![Closed non-conformity, auto-stamped verification date](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/25-nonconformity-closed.png)
+
+### Step 6: Add the KPIs to a dashboard
+
+The plugin adds its own cards to GLPI's native dashboard editor: no separate screen. From any
+dashboard, edit mode, clicking an empty cell opens "Ajouter une carte": the plugin's cards appear
+grouped under "GRC Manager" (open risks by level and category, SoA controls reviewed and by
+applicability, open non-conformities, overdue corrective/preventive actions, audits by
+status...).
+
+![Adding one of the plugin's KPI cards, GRC Manager group](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/26-dashboard-add-card.png)
+
+Once added, the card shows the real data, here the number of open risks in the register.
+
+![The plugin's KPI card added to the dashboard](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/27-dashboard-card-added.png)
+
+### Step 7: Create a risk in the supplier/third-party register
+
+From **Outils > Risques fournisseurs**, the list shows the supplier risks already recorded on
+this instance.
+
+![Supplier risk register](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/28-supplierrisk-list.png)
+
+A new supplier risk reuses exactly the same category/probability/impact fields as the generic
+register (see step 2), plus a mandatory real GLPI supplier (the core `Supplier` itemtype): this
+register covers dependency on a third party (clause 6.1.2/8.2, Annex A.5.19-A.5.22).
+
+![Supplier risk creation form](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/29-supplierrisk-form-filled.png)
+
+As with the generic register, the risk level and the numeric score are computed automatically on
+save, using the same probability x impact matrix configured in step 3.
+
+![Saved supplier risk with computed level](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/30-supplierrisk-created-level.png)
+
+The same treatment decision cycle (accept/mitigate/transfer/avoid) and justification as the
+generic register apply next.
+
+![Treatment decision and justification before saving](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/31-supplierrisk-treatment-filled.png)
+
+![Saved treatment decision](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/32-supplierrisk-treatment-saved.png)
+
+The list then shows every supplier risk with its linked GLPI supplier and the same colored
+badges as the generic register.
+
+![Supplier risk register with colored badges](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/33-supplierrisk-list-with-badges.png)
+
+### Step 8: Record a training session and a participant's completion
+
+From **Outils > Formations**, the list shows the sessions already recorded.
+
+![Training list](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/34-training-list.png)
+
+A training is defined by a title, a format (in-person/e-learning/other), a delivery date, a
+target audience, whether it's mandatory, and, where relevant, a renewal period in months
+(clauses 7.2 "competence" and 7.3 "awareness"). Participants, real GLPI users, are selected on
+the same form.
+
+![Training creation form with participants selected](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/35-training-form-filled.png)
+
+Once saved, a per-participant tracking table appears below the form: a completion status
+(pending/completed/exempted) and a date for each participant.
+
+![Saved training with the participant tracking table](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/36-training-saved-participants.png)
+
+Switching a participant's status to "Terminée" (completed) with their completion date, then
+saving: that participant's individual tracking is up to date, and the training now counts towards
+the completion rate shown on the dashboard (see step 10).
+
+![Participant's completion status updated](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/37-training-completion-recorded.png)
+
+### Step 9: Record a management review
+
+From **Outils > Revues de direction**, the list shows the reviews already recorded.
+
+![Management review list](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/38-managementreview-list.png)
+
+A management review (clause 9.3) is defined by a title, a status (planned/completed),
+participants, an agenda and the decisions/actions that came out of it. If the status is set to
+"Terminée" (completed) without a review date, it is automatically stamped with today's date on
+save.
+
+![Management review form, Completed status, review date left blank](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/39-managementreview-form-filled.png)
+
+![Saved management review, review date auto-stamped with today's date](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/40-managementreview-saved.png)
+
+### Step 10: Browse the default ISMS dashboard
+
+Since v1.0.0, installing the plugin automatically creates a native GLPI dashboard, "GRC Manager -
+Vue d'ensemble ISMS", visible to any user with the native "Dashboards" right (the selector at the
+top of any GLPI dashboard): a fresh install shows an ISMS overview right away instead of an empty
+screen to build from scratch. It reuses the same plugin KPI cards already shown in step 6,
+organized as a row of key figures, a row of progress indicators, then breakdowns per register.
+
+![Default ISMS dashboard, created automatically at install time](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/41-dashboard-default-isms.png)
+
+### Step 11: Track the plugin's version
+
+From **Configuration > Plugins**, the wrench icon opens the same configuration screen as step 3
+(risk matrix): a card at the top of the screen now compares the installed version against the
+latest version published on GitHub (cached for 24h), with an orange badge when they differ and a
+green one once the instance is up to date.
+
+![Plugin version tracking card on the configuration screen](https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/42-config-version-badge.png)
