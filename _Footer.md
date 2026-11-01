@@ -1,1 +1,1 @@
-Wiki généré depuis la branche `main` de [parime/glpi-iso27001-management](https://github.com/parime/glpi-iso27001-management) — [signaler un problème](https://github.com/parime/glpi-iso27001-management/issues)
+Wiki généré depuis la branche `main` de [parime/glpi-iso27001-management](https://github.com/parime/glpi-iso27001-management) - [signaler un problème](https://github.com/parime/glpi-iso27001-management/issues)

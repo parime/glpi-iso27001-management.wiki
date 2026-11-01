@@ -1,4 +1,4 @@
-> 📄 Page générée automatiquement depuis [`GOVERNANCE.md`](https://github.com/parime/glpi-iso27001-management/blob/main/GOVERNANCE.md) — modifiez ce fichier dans le dépôt, pas cette page.
+> 📄 Page générée automatiquement depuis [`GOVERNANCE.md`](https://github.com/parime/glpi-iso27001-management/blob/main/GOVERNANCE.md) - modifiez ce fichier dans le dépôt, pas cette page.
 
 # Gouvernance du projet
 

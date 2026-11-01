@@ -1,4 +1,4 @@
-> 📄 Page générée automatiquement depuis [`SUPPORT.md`](https://github.com/parime/glpi-iso27001-management/blob/main/SUPPORT.md) — modifiez ce fichier dans le dépôt, pas cette page.
+> 📄 Page générée automatiquement depuis [`SUPPORT.md`](https://github.com/parime/glpi-iso27001-management/blob/main/SUPPORT.md) - modifiez ce fichier dans le dépôt, pas cette page.
 
 # Support
 

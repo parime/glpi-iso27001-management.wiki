@@ -1,4 +1,4 @@
-> 📄 Page générée automatiquement depuis [`CONTRIBUTING.md`](https://github.com/parime/glpi-iso27001-management/blob/main/CONTRIBUTING.md) — modifiez ce fichier dans le dépôt, pas cette page.
+> 📄 Page générée automatiquement depuis [`CONTRIBUTING.md`](https://github.com/parime/glpi-iso27001-management/blob/main/CONTRIBUTING.md) - modifiez ce fichier dans le dépôt, pas cette page.
 
 [🇫🇷 Français](#-français) · [🇬🇧 English](#-english)
 
