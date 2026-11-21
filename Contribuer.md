@@ -51,8 +51,14 @@ Une PR n'est acceptée que si elle inclut, quand applicable :
   versionné ne correspond plus au code. Lancer l'outil avec le gettext de GNU (Debian, Ubuntu,
   comme la CI) : celui d'Alpine (musl) perd une partie des chaînes ;
 - migration idempotente dans `src/Install/Installer.php` si le modèle de données change ;
-- entrée [CHANGELOG.md](Historique-des-versions) ;
+- entrée de CHANGELOG dans un fragment `changes/unreleased/<issue>-<sujet>.md` (rangé dans
+  [CHANGELOG.md](Historique-des-versions) à la publication) ;
+- étape du tutoriel dans un fragment `docs/tutorial/{fr,en}/NNNN-*.md`, jamais dans
+  `docs/TUTORIAL.md` (généré) ;
 - capture d'écran si l'interface est modifiée.
+
+Une nouvelle fonctionnalité s'ajoute en créant de nouveaux fichiers plutôt qu'en allongeant les
+listes centrales : voir [Ajouter une fonctionnalité sans conflit](https://github.com/parime/glpi-iso27001-management/blob/main/docs/ARCHITECTURE.md#-français).
 
 ### Code de conduite
 
@@ -107,8 +113,14 @@ A PR is only accepted if it includes, where applicable:
 - code + tests (unit, real GLPI installation depending on scope);
 - FR/EN translations for any new user-facing string;
 - an idempotent migration in `src/Install/Installer.php` if the data model changes;
-- a [CHANGELOG.md](Historique-des-versions) entry;
+- a CHANGELOG entry in a fragment `changes/unreleased/<issue>-<topic>.md` (moved into
+  [CHANGELOG.md](Historique-des-versions) at release);
+- a tutorial step in a fragment `docs/tutorial/{fr,en}/NNNN-*.md`, never in `docs/TUTORIAL.md`
+  (generated);
 - a screenshot if the interface is changed.
+
+A new feature is added by creating new files rather than by growing the central lists: see
+[Adding a feature without conflicts](https://github.com/parime/glpi-iso27001-management/blob/main/docs/ARCHITECTURE.md#-english).
 
 ### Code of conduct
 
