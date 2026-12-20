@@ -444,6 +444,7 @@ les audits/CAPA, avec une capture d'écran réelle par étape (disponible en fra
 | Document | Contenu |
 |---|---|
 | [docs/ROLES.md](Parcours-par-role) | Parcours par rôle : administrateur, RSSI, propriétaire, auditeur, direction |
+| [docs/INTEGRATION.md](https://github.com/parime/glpi-iso27001-management/blob/main/docs/INTEGRATION.md) | Surface d'intégration en lecture seule pour les plugins tiers : classes, droits, champs et valeurs stables |
 | [docs/design/DEVELOPMENT_PLAN.md](https://github.com/parime/glpi-iso27001-management/blob/main/docs/design/DEVELOPMENT_PLAN.md) | Plan de développement par sprints |
 | [ROADMAP.md](Feuille-de-route) | Roadmap publique par version |
 | [CHANGELOG.md](Historique-des-versions) | Historique des évolutions |

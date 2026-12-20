@@ -376,6 +376,7 @@ with a real screenshot for every step (available in French and English).
 | Document | Content |
 |---|---|
 | [docs/ROLES.en.md](Guides-by-role) | Guides by role: administrator, CISO, owner, auditor, top management |
+| [docs/INTEGRATION.en.md](https://github.com/parime/glpi-iso27001-management/blob/main/docs/INTEGRATION.en.md) | Read-only integration surface for third-party plugins: classes, rights, stable fields and values |
 | [docs/design/DEVELOPMENT_PLAN.md](https://github.com/parime/glpi-iso27001-management/blob/main/docs/design/DEVELOPMENT_PLAN.md) | Sprint-by-sprint development plan |
 | [ROADMAP.md](Feuille-de-route) | Public roadmap by version |
 | [CHANGELOG.md](Historique-des-versions) | Change history |
